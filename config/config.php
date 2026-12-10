@@ -1,29 +1,36 @@
+
 <?php
 /**
- * RS CAR RENTAL - central configuration.
- * Change the values below to match your local MySQL / phpMyAdmin setup.
- * (XAMPP, WAMP and Laragon all default to user "root" with an empty password.)
+ * RS CAR RENTAL - Railway Production Configuration
  */
 
-// ---- Database -------------------------------------------------------------
-define('DB_HOST',    'localhost');
-define('DB_NAME',    'rs_car_rental');
-define('DB_USER',    'root');
-define('DB_PASS',    '');
+// Helper for reading environment variables
+$env = static function (string $key, string $default = ''): string {
+    $value = getenv($key);
+    return ($value === false || $value === '') ? $default : $value;
+};
+
+// Database settings
+define('DB_HOST', $env('DB_HOST', $env('MYSQLHOST', 'localhost')));
+define('DB_PORT', $env('DB_PORT', $env('MYSQLPORT', '3306')));
+define('DB_NAME', $env('DB_NAME', $env('MYSQLDATABASE', 'rs_car_rental')));
+define('DB_USER', $env('DB_USER', $env('MYSQLUSER', 'root')));
+define('DB_PASS', $env('DB_PASS', $env('MYSQLPASSWORD', '')));
 define('DB_CHARSET', 'utf8mb4');
 
-// ---- App ------------------------------------------------------------------
-define('APP_DEBUG',     true);            // set to false on a live server (hides technical error details)
-define('APP_TIMEZONE',  'Asia/Manila');   // used for "today" and booking date checks
-define('REMEMBER_DAYS', 7);               // "Remember me" keeps the login for this many days
-define('MAX_RENTAL_DAYS', 30);            // longest single booking allowed
-define('MIN_AGE', 18);                    // youngest age allowed to register (birthday check)
-define('UPLOAD_MAX_MB', 5);               // largest upload (ID, licence, profile photo, payment proof, car photo)
-// Booking always requires an administrator-approved account (see user_can_book() in includes/functions.php).
+// Application settings
+define('APP_DEBUG', filter_var(
+    $env('APP_DEBUG', 'false'),
+    FILTER_VALIDATE_BOOLEAN
+));
 
-// ---- Google sign-in (optional) -------------------------------------------
-// Leave empty to keep the "Continue with Google" button disabled (it will show a notice).
-// See README.md -> "Google sign-in" for how to get these two values.
-define('GOOGLE_CLIENT_ID',     '');
-define('GOOGLE_CLIENT_SECRET', '');
-define('GOOGLE_REDIRECT_URI',  '');       // optional override; auto-detected when empty
+define('APP_TIMEZONE', 'Asia/Manila');
+define('REMEMBER_DAYS', 7);
+define('MAX_RENTAL_DAYS', 30);
+define('MIN_AGE', 18);
+define('UPLOAD_MAX_MB', 5);
+
+// Google OAuth settings
+define('GOOGLE_CLIENT_ID', $env('GOOGLE_CLIENT_ID'));
+define('GOOGLE_CLIENT_SECRET', $env('GOOGLE_CLIENT_SECRET'));
+define('GOOGLE_REDIRECT_URI', $env('GOOGLE_REDIRECT_URI'));
