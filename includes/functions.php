@@ -43,7 +43,15 @@ function fmt_date(string $ymd): string
 
 function is_https(): bool
 {
-    return !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+        return true;
+    }
+
+    $forwardedProto = strtolower(
+        trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0])
+    );
+
+    return $forwardedProto === 'https';
 }
 
 function redirect(string $to): void
