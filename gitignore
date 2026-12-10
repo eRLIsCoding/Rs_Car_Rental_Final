@@ -1,0 +1,25 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Private uploads
+/storage/uploads/profiles/*
+/storage/uploads/ids/*
+/storage/uploads/licenses/*
+/storage/uploads/proofs/*
+
+# Uploaded car images
+/images/cars/*
+
+# Preserve placeholders
+!/storage/uploads/profiles/index.html
+!/storage/uploads/ids/index.html
+!/storage/uploads/licenses/index.html
+!/storage/uploads/proofs/index.html
+!/images/cars/index.html
+
+# System files
+.DS_Store
+Thumbs.db

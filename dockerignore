@@ -1,0 +1,21 @@
+
+.git
+.gitignore
+README.md
+.DS_Store
+
+# Private customer uploads
+storage/uploads/profiles/*
+storage/uploads/ids/*
+storage/uploads/licenses/*
+storage/uploads/proofs/*
+
+# Uploaded car photos
+images/cars/*
+
+# Keep directory placeholders
+!storage/uploads/profiles/index.html
+!storage/uploads/ids/index.html
+!storage/uploads/licenses/index.html
+!storage/uploads/proofs/index.html
+!images/cars/index.html
