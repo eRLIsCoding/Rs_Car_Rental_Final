@@ -12,7 +12,11 @@ require_once __DIR__ . '/../includes/schema.php';
 /** First-run setup: runs database.sql (creates the database, tables, default admin and sample cars). */
 function rs_install_database(): void
 {
-    $server = new PDO('mysql:host=' . DB_HOST . ';charset=' . DB_CHARSET, DB_USER, DB_PASS, [
+    $server = new PDO(
+    'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=' . DB_CHARSET,
+    DB_USER,
+    DB_PASS,
+    [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     ]);
     $server->exec('CREATE DATABASE IF NOT EXISTS `' . str_replace('`', '', DB_NAME) . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
